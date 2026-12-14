@@ -32,10 +32,10 @@
 
   /* ---------- Záložky ---------- */
   function show(tab) {
-    if (!/^(rezervace|menu|kontakty|catering)$/.test(tab)) tab = 'rezervace';
+    if (!/^(rezervace|menu|kontakty|catering|emaily)$/.test(tab)) tab = 'rezervace';
     document.querySelectorAll('[data-page]').forEach(function (p) { p.hidden = p.dataset.page !== tab; });
     document.querySelectorAll('[data-tab]').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === tab); });
-    ({ rezervace: renderRez, menu: renderMenu, kontakty: renderContacts, catering: renderCat })[tab]();
+    ({ rezervace: renderRez, menu: renderMenu, kontakty: renderContacts, catering: renderCat, emaily: renderMail })[tab]();
   }
   window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
   function badges() {
@@ -107,6 +107,7 @@
   }
   function setType(r, t) { r.classList.toggle('is-soup', t === 'soup'); r.dataset.type = t; r.querySelector('.type-tgl').textContent = t === 'soup' ? 'Polévka' : 'Hlavní'; }
   function renderMenu() {
+    $('#menu-send-n').textContent = subscribers().length;
     $('#menu-title').textContent = 'Jídelníček ' + C.dateCz(wMon) + ' – ' + C.dateCz(C.addDays(wMon, 4), true);
     var w = C.getWeek(wMon), f = $('#menu-form'); f.innerHTML = '';
     for (var i = 0; i < 5; i++) {
@@ -129,13 +130,32 @@
     });
     return days;
   }
-  $('#menu-save').addEventListener('click', function () { C.saveWeek(wMon, collectMenu()); flash('Jídelníček uložen a zobrazuje se na webu.'); });
-  $('#menu-send').addEventListener('click', function () {
-    var n = C.list('contacts').filter(function (c) { return c.subscribed; }).length;
-    if (!confirm('Uložit a odeslat jídelníček ' + n + ' odběratelům?')) return;
-    C.saveWeek(wMon, collectMenu());
-    flash('Jídelníček uložen. Ukázka: v ostré verzi by se teď odeslal e-mailem ' + n + ' odběratelům.');
+  function subscribers() { return C.list('contacts').filter(function (c) { return c.subscribed; }); }
+  function menuText(days) {
+    return Object.keys(days).sort().map(function (d) {
+      var r = days[d], t = C.dayName(d) + ' ' + C.dateCz(d) + '\n';
+      if (r.closed) return t + '  Zavřeno' + (r.note ? ' – ' + r.note : '');
+      return t + r.dishes.map(function (x) { return '  ' + (x.type === 'soup' ? 'Polévka: ' : '• ') + x.name; }).join('\n') + (r.note ? '\n  ' + r.note : '');
+    }).join('\n\n');
+  }
+  $('#menu-save').addEventListener('click', function () {
+    var days = collectMenu(), send = $('#menu-send-chk').checked, subs = subscribers();
+    if (send && !subs.length) { flash('Nejsou žádní odběratelé, jídelníček se neodesílá.'); return; }
+    if (send && !confirm('Uložit jídelníček a odeslat ho ' + subs.length + ' odběratelům?')) return;
+    C.saveWeek(wMon, days);
+    if (!send) { flash('Jídelníček uložen a zobrazuje se na webu.'); return; }
+    C.queueMail(subs.map(function (c) { return c.email; }), 'Polední menu Café Atlantis ' + C.dateCz(wMon) + ' – ' + C.dateCz(C.addDays(wMon, 4), true),
+      menuText(days) + '\n\n—\nOdhlásit odběr: odkaz v patičce e-mailu (v ostré verzi).', 'menu');
+    $('#menu-send-chk').checked = false;
+    flash('Jídelníček uložen. Ukázka: odeslání ' + subs.length + ' odběratelům je zapsáno v záložce E-maily.');
   });
+  function renderMail() {
+    var l = C.list('outbox');
+    $('#mail-list').innerHTML = l.length ? l.map(function (m) {
+      return '<details class="panel" style="margin-bottom:10px"><summary><b>' + esc(m.subject) + '</b> <span class="muted small">· ' + esc(m.created) + ' · komu: ' +
+        (m.to.length > 1 ? m.to.length + ' odběratelů' : esc(m.to[0])) + '</span></summary><p class="muted small">' + esc(m.to.join(', ')) + '</p><pre style="white-space:pre-wrap;margin:0;font:inherit">' + esc(m.body) + '</pre></details>';
+    }).join('') : '<p class="empty">Zatím nic. Udělejte rezervaci na webu, nebo uložte jídelníček se zaškrtnutým odesláním.</p>';
+  }
   $('#menu-form').addEventListener('click', function (e) {
     var t = e.target, row = t.closest('.dish-row'), s = t.closest('.menu-day');
     if (t.closest('.type-tgl')) setType(row, row.dataset.type === 'soup' ? 'main' : 'soup');

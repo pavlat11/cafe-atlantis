@@ -11,8 +11,9 @@
     <a href="#menu" data-tab="menu">Jídelníček</a>
     <a href="#kontakty" data-tab="kontakty">Kontakty</a>
     <a href="#catering" data-tab="catering">Catering <b class="badge" id="b-cat" hidden></b></a>
+    <a href="#emaily" data-tab="emaily">E-maily</a>
   </nav>
-  <div class="top-right"><a href="index.html">Web ↗</a></div>
+  <div class="top-right"><a href="index.html?edit">Upravit web ✎</a> &nbsp; <a href="index.html">Web ↗</a></div>
 </header>
 <main class="wrap">
   <p class="alert" id="flash" hidden></p>
@@ -35,7 +36,7 @@
       <p class="paste-msg" id="week-msg"></p>
     </details>
     <form id="menu-form"></form>
-    <div class="sticky-bar"><button class="btn primary" id="menu-save">Uložit</button><button class="btn accent" id="menu-send">Uložit a odeslat odběratelům</button><a class="btn" href="index.html#menu">Zobrazit na webu ↗</a></div>
+    <div class="sticky-bar"><button class="btn primary" id="menu-save">Uložit</button><label class="send-opt"><input type="checkbox" id="menu-send-chk"> <span>Po uložení odeslat nový jídelníček všem odběratelům (<b id="menu-send-n">0</b>)</span></label><a class="btn" href="index.html#menu">Zobrazit na webu ↗</a></div>
   </section>
 
   <section data-page="kontakty" hidden>
@@ -45,6 +46,12 @@
       <form class="panel" id="c-import"><h2>Hromadný import</h2><label>Jeden kontakt na řádek: <code>email</code> nebo <code>email;jméno</code><textarea name="bulk" rows="5" placeholder="jan.novak@firma.cz;Jan Novák"></textarea></label><button class="btn">Importovat</button></form>
     </div>
     <div id="c-table"></div>
+  </section>
+
+  <section data-page="emaily" hidden>
+    <div class="page-head"><h1>E-maily <small>ukázka odeslání</small></h1></div>
+    <p class="muted">Statický web e-maily sám odeslat neumí. V ukázce se zde jen zapisuje, co by ostrá verze odeslala: nové rezervace na Info@cafeatlantis.cz a jídelníček odběratelům.</p>
+    <div id="mail-list"></div>
   </section>
 
   <section data-page="catering" hidden>

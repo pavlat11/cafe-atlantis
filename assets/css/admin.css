@@ -92,3 +92,4 @@ label input,label textarea{margin-top:4px;font-weight:400}
 .cat-facts small{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
 @media (max-width:760px){.cols,.cat-facts{grid-template-columns:1fr 1fr}.dish-row{grid-template-columns:84px 1fr}.drag{display:none}.row-btns{grid-column:1/-1;justify-content:flex-end}.top-right{margin-left:0}}
 @media print{.top,.demo-bar,.actions,.no-print,.sticky-bar,h2,.chips{display:none!important}body{background:#fff}}
+.send-opt{display:inline-flex;align-items:center;gap:6px;margin:0 8px;font-weight:600}

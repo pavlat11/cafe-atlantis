@@ -7,6 +7,13 @@ Statická ukázka pro schválení. Funguje na GitHub Pages bez serveru.
 - Data (rezervace, jídelníček, kontakty, poptávky) se ukládají **jen v prohlížeči** (localStorage).
   Každý, kdo ukázku otevře, vidí svoje vlastní data. Nic se neodesílá.
 
+## Úpravy webu bez zásahu do kódu
+- Otevřete `index.html?edit` (nebo v administraci „Upravit web ✎“). Klikněte na text a pište, obrázky měníte tlačítkem „Změnit obrázek“,
+  v panelu dole nastavíte čas uzávěrky rezervací na dnešek a v „Sekce“ skryjete/zobrazíte sekce. Rezervace a formuláře se neupravují.
+- Změny se ukládají jen do vašeho prohlížeče. Aby je viděli všichni, klikněte **Stáhnout nastavení** a stažený `site-config.js`
+  nahrajte v repozitáři na místo `assets/js/site-config.js`.
+- E-maily (rezervace na Info@cafeatlantis.cz, rozeslání jídelníčku) se v ukázce jen zapisují do administrace → E-maily.
+
 ## Nahrání na GitHub Pages
 1. Na github.com vytvořte nový repozitář (např. `cafe-atlantis-demo`), veřejný.
 2. **Add file → Upload files** → přetáhněte **obsah** této složky (index.html, admin.html, assets…) → Commit.

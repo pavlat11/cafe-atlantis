@@ -384,3 +384,26 @@ body.simple{background:var(--soft);min-height:100vh;display:grid;place-items:cen
 html{overflow-x:clip}
 
 @media (min-width:601px){.demo-short{display:none}}
+
+/* ============ Režim úprav (index.html?edit) ============ */
+.ca-edit .reveal{opacity:1!important;transform:none!important}
+.ca-edit [data-edit]{outline:1.5px dashed rgba(200,129,58,.75);outline-offset:3px;cursor:text;min-width:1em}
+.ca-edit [data-edit]:focus{outline:2.5px solid var(--accent);background:rgba(255,243,196,.35)}
+.ca-edit .ca-dim{opacity:.35;filter:grayscale(1);outline:3px dashed var(--err);outline-offset:-3px}
+.ca-edit body,.ca-edit{scroll-padding-bottom:120px}
+.ca-edit .footer{padding-bottom:120px}
+.ca-ed{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:400;width:min(980px,100% - 24px);background:#1f1612;color:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 20px 50px -10px rgba(0,0,0,.5);font-size:.92rem;line-height:1.35}
+.ca-ed-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.ca-ed strong{color:#e0b57f}
+.ca-ed label{display:flex;gap:8px;align-items:center;margin:0}
+.ca-ed input[type=time]{font:inherit;border-radius:8px;border:1px solid #6b5546;background:#fff;color:#1f1612;padding:3px 6px}
+.ca-ed button,.ca-ed a.ca-b{font:inherit;font-weight:600;border:1px solid #6b5546;background:#2b201a;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;text-decoration:none}
+.ca-ed button:hover,.ca-ed a.ca-b:hover{border-color:var(--accent)}
+.ca-ed .ca-primary{background:var(--accent);border-color:var(--accent)}
+.ca-ed .ca-sp{flex:1}
+.ca-ed-pop{margin-top:10px;padding-top:10px;border-top:1px solid #4a3a2f;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 16px}
+.ca-ed-pop label{cursor:pointer}
+.ca-ed-msg{margin:8px 0 0;color:#e0b57f;font-size:.86rem}
+.ca-imgbtns{position:absolute;z-index:150;display:flex;gap:6px}
+.ca-imgbtns button{font:inherit;font-size:.82rem;font-weight:700;border:0;border-radius:999px;background:#fff;color:#1f1612;padding:6px 12px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.ca-imgbtns button:hover{background:var(--accent);color:#fff}
