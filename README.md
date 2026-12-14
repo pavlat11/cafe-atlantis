@@ -8,7 +8,7 @@ Statická ukázka pro schválení. Funguje na GitHub Pages bez serveru.
   Každý, kdo ukázku otevře, vidí svoje vlastní data. Nic se neodesílá.
 
 ## Úpravy webu bez zásahu do kódu
-- Otevřete `index.html?edit` (nebo v administraci „Upravit web ✎“). Klikněte na text a pište, obrázky měníte tlačítkem „Změnit obrázek“,
+- Přihlaste se do `admin.html` (ukázkové heslo: `atlantis`) a v záložce „Úpravy webu“ otevřete režim úprav (`index.html?edit`, bez přihlášení nejde otevřít). Klikněte na text a pište, obrázky měníte tlačítkem „Změnit obrázek“,
   v panelu dole nastavíte čas uzávěrky rezervací na dnešek a v „Sekce“ skryjete/zobrazíte sekce. Rezervace a formuláře se neupravují.
 - Změny se ukládají jen do vašeho prohlížeče. Aby je viděli všichni, klikněte **Stáhnout nastavení** a stažený `site-config.js`
   nahrajte v repozitáři na místo `assets/js/site-config.js`.

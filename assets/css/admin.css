@@ -93,3 +93,9 @@ label input,label textarea{margin-top:4px;font-weight:400}
 @media (max-width:760px){.cols,.cat-facts{grid-template-columns:1fr 1fr}.dish-row{grid-template-columns:84px 1fr}.drag{display:none}.row-btns{grid-column:1/-1;justify-content:flex-end}.top-right{margin-left:0}}
 @media print{.top,.demo-bar,.actions,.no-print,.sticky-bar,h2,.chips{display:none!important}body{background:#fff}}
 .send-opt{display:inline-flex;align-items:center;gap:6px;margin:0 8px;font-weight:600}
+.locked .top,.locked .wrap,.locked .demo-bar{display:none}
+.login{display:none}
+.locked .login{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+.login .panel{width:min(380px,100%)}
+.login-err{color:var(--err);font-weight:600;min-height:1.4em;margin:0 0 8px}
+.linkbtn-top{background:none;border:0;color:#e0b57f;font:inherit;cursor:pointer;text-decoration:underline}

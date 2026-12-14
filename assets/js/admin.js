@@ -32,10 +32,10 @@
 
   /* ---------- Záložky ---------- */
   function show(tab) {
-    if (!/^(rezervace|menu|kontakty|catering|emaily)$/.test(tab)) tab = 'rezervace';
+    if (!/^(rezervace|menu|kontakty|catering|emaily|web)$/.test(tab)) tab = 'rezervace';
     document.querySelectorAll('[data-page]').forEach(function (p) { p.hidden = p.dataset.page !== tab; });
     document.querySelectorAll('[data-tab]').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === tab); });
-    ({ rezervace: renderRez, menu: renderMenu, kontakty: renderContacts, catering: renderCat, emaily: renderMail })[tab]();
+    ({ rezervace: renderRez, menu: renderMenu, kontakty: renderContacts, catering: renderCat, emaily: renderMail, web: renderWeb })[tab]();
   }
   window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
   function badges() {
@@ -149,6 +149,22 @@
     $('#menu-send-chk').checked = false;
     flash('Jídelníček uložen. Ukázka: odeslání ' + subs.length + ' odběratelům je zapsáno v záložce E-maily.');
   });
+  /* ---------- Úpravy webu ---------- */
+  function renderWeb() {
+    var B = window.CA_BOOT; $('#w-cutoff').value = B.state.cutoff;
+    $('#w-state').textContent = B.hasDraft ? 'V tomto prohlížeči máte rozpracované změny webu (ještě nejsou zveřejněné pro návštěvníky).' : 'Žádné rozpracované změny.';
+  }
+  $('#w-cutoff-save').addEventListener('click', function () {
+    var v = $('#w-cutoff').value, B = window.CA_BOOT;
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) { flash('Zadejte čas ve tvaru HH:MM.'); return; }
+    var s = JSON.parse(JSON.stringify(B.state)); s.cutoff = v;
+    try { localStorage.setItem(B.key, JSON.stringify(s)); B.state = s; B.hasDraft = true; } catch (e) { flash('Čas se nepodařilo uložit.'); return; }
+    renderWeb(); flash('Čas uzávěrky uložen v tomto prohlížeči (' + v + '). Ke zveřejnění stáhněte nastavení v režimu úprav.');
+  });
+  $('#w-discard').addEventListener('click', function () {
+    if (confirm('Zahodit všechny změny webu z tohoto prohlížeče?')) { localStorage.removeItem(window.CA_BOOT.key); location.reload(); }
+  });
+  $('#logout').addEventListener('click', function () { CA_AUTH.logout(); location.reload(); });
   function renderMail() {
     var l = C.list('outbox');
     $('#mail-list').innerHTML = l.length ? l.map(function (m) {

@@ -21,6 +21,8 @@
     editing: /[?&]edit(?:[=&#]|$)/.test(location.search)
   };
   window.CA_NORM = norm;
+  /* Režim úprav je jen pro přihlášené – ostatní se pošlou na přihlášení do administrace. */
+  if (B.editing && !(window.CA_AUTH && window.CA_AUTH.isLoggedIn())) { location.replace('admin.html#web'); return; }
   /* Skryté sekce se schovají hned (bez probliknutí); v režimu úprav zůstávají vidět zeslabené. */
   if (!B.editing && B.state.hidden.length) {
     var css = B.state.hidden.map(function (k) { return '[data-section="' + String(k).replace(/[^a-z0-9_-]/gi, '') + '"]'; }).join(',') + '{display:none!important}';
