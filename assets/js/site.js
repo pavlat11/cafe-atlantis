@@ -198,6 +198,11 @@
       C.push('reservations', { code: code, day: or.day, name: o.name, phone: o.phone, email: o.email, time: o.pickup_time, takeaway: take, bag: !!o.bag,
         note: o.note || '', items: or.items, total: C.calc(or.S, or.M, take, !!o.bag), status: 'nova', created: stamp() });
     });
+    C.queueMail(C.NOTIFY_EMAIL, 'Nová rezervace ' + code + ' – ' + o.name,
+      'Rezervace č. ' + code + '\nJméno: ' + o.name + '\nTelefon: ' + o.phone + '\nE-mail: ' + o.email + '\nČas: ' + o.pickup_time + ' · ' + (take ? 's sebou' : 'na místě') + (o.bag ? ' + taška' : '') +
+      (o.note ? '\nPoznámka: ' + o.note : '') + '\n\n' + orders.map(function (or) {
+        return or.label + ':\n' + or.items.map(function (it) { return '  ' + it.qty + '× ' + it.name; }).join('\n') + '\n  Cena: ' + C.calc(or.S, or.M, take, !!o.bag) + ' Kč';
+      }).join('\n\n'), 'rezervace');
     if (o.newsletter) {
       var cl = C.list('contacts');
       if (!cl.some(function (c) { return c.email === o.email.toLowerCase(); })) C.push('contacts', { email: o.email.toLowerCase(), name: o.name, source: 'rezervace', subscribed: true, created: stamp() });

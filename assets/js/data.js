@@ -4,7 +4,8 @@ window.CA = (function () {
   var DAY = ['Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota'];
   var SHORT = ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'];
   var MONTH = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'];
-  var DEADLINE = '09:00';
+  var DEADLINE = (window.CA_BOOT && window.CA_BOOT.state.cutoff) || '09:00'; // nastavuje se v režimu úprav webu (index.html?edit)
+  var NOTIFY_EMAIL = 'Info@cafeatlantis.cz'; // kam chodí e-maily o nových rezervacích
   var PRICES = { soup: 45, main: 165, combo: 170, box: 10, bag: 2 };
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -52,6 +53,12 @@ window.CA = (function () {
   function list(key) { return load('ca_' + key, []); }
   function push(key, obj) { var l = list(key); l.unshift(obj); store('ca_' + key, l); return l; }
   function setList(key, l) { store('ca_' + key, l); }
+  /* UKÁZKA: web bez serveru e-maily odeslat neumí, proto se jen zapíšou do "odeslané e-maily" (viz admin → E-maily).
+     V ostré verzi tady místo zápisu volá web skript na serveru (PHP mail / SMTP). */
+  function queueMail(to, subject, body, kind) {
+    var l = list('outbox'); l.unshift({ to: [].concat(to), subject: subject, body: body, kind: kind, created: ymd(new Date()) + ' ' + nowHM() });
+    store('ca_outbox', l.slice(0, 200));
+  }
   function calc(S, M, take, bag) {
     var c = Math.min(S, M), t = c * PRICES.combo + (S - c) * PRICES.soup + (M - c) * PRICES.main;
     if (take && S + M) t += (S + M) * PRICES.box + (bag ? PRICES.bag : 0);
@@ -60,7 +67,7 @@ window.CA = (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function resetAll() { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('ca_') === 0) localStorage.removeItem(k); }); }
 
-  return { DEADLINE: DEADLINE, PRICES: PRICES, ymd: ymd, parse: parse, addDays: addDays, today: today, mondayOf: mondayOf,
+  return { DEADLINE: DEADLINE, NOTIFY_EMAIL: NOTIFY_EMAIL, queueMail: queueMail, PRICES: PRICES, ymd: ymd, parse: parse, addDays: addDays, today: today, mondayOf: mondayOf,
     dayName: dayName, dateCz: dateCz, monthGen: monthGen, isWeekend: isWeekend, cutoffPassed: cutoffPassed,
     getWeek: getWeek, saveWeek: saveWeek, displayMonday: displayMonday, dishes: dishes,
     list: list, push: push, setList: setList, calc: calc, esc: esc, resetAll: resetAll, load: load, store: store };
